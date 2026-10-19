@@ -7,6 +7,7 @@ idle:'Press to start',conn:'Connecting…',live:'Live — just talk',ending:'Han
 emptyTrans:'The conversation transcript appears here.',noCalls:'No calls yet.',when:'When',dur:'Duration',turns:'Turns',calls:'Calls',
 mic:'Microphone permission denied — allow the mic in your browser and retry.',micNone:'No microphone found on this device — use a device that has one (this remote desktop has none).',audio:'Audio initialisation failed on this browser — try Chrome or a recent Safari.',net:'Could not reach the voice service.',
 prov:'Provider error',disc:'Connection lost',tok:'Session token problem — try again.',
+eb:'Micro blocked by the embedded view',et:'This dashboard embeds the agent in a sandboxed frame that cannot use the microphone (browser rule, not a settings issue). Copy this link and open it in its own browser tab — the mic prompt will appear there.',copy:'Copy link',copied:'Copied — paste it in the address bar',micEmbed:'Microphone blocked by the embedded dashboard view — use the separate-tab link at the top.',
 speak:'Agent speaking',listen:'Listening',reconnect:'Reconnecting…',auto:'Hands-free',hfStop:'Stop hands-free',delegating:'Delegating to the desktop agent: ',foot:'Audio goes from your browser straight to the provider with a short-lived token — the plugin only mints tokens and keeps this log.'},
 fr:{sub:'Agent vocal temps réel. Appuie, parle, raccroche.',ready:'Prêt — ta clé est en place.',
 setup:'Configuration requise : tableau de bord → Plugins → Voice Agent → Settings : colle ta clé API xAI (celle de Grok image/vidéo convient), ou remplis le slug de coffre xai-api-key.',
@@ -14,6 +15,7 @@ idle:'Appuie pour parler',conn:'Connexion…',live:'En ligne — parle naturelle
 emptyTrans:'La transcription de la conversation apparaîtra ici.',noCalls:'Aucun appel pour le moment.',when:'Quand',dur:'Durée',turns:'Tours',calls:'Appels',
 mic:'Micro refusé — autorise le micro dans le navigateur et réessaie.',micNone:'Aucun micro détecté sur cet appareil — utilise ton ordinateur (le bureau distant n\'en a pas).',audio:'Échec de l\'initialisation audio sur ce navigateur — essaie Chrome ou un Safari récent.',net:'Service vocal injoignable.',
 prov:'Erreur du fournisseur',disc:'Connexion perdue',tok:'Problème de jeton de session — réessaie.',
+eb:'Micro bloqué par la vue intégrée',et:'Ce tableau de bord embarque l\'agent dans un cadre isolé qui ne peut pas utiliser le micro (règle du navigateur, pas un réglage). Copie ce lien et ouvre-le dans son propre onglet — la bulle du micro apparaîtra là.',copy:'Copier le lien',copied:'Copié — colle-le dans la barre d\'adresse',micEmbed:'Micro bloqué par la vue intégrée du tableau de bord — utilise le lien d\'onglet séparé en haut.',
 speak:'L\'agent parle',listen:'Écoute',reconnect:'Reconnexion…',auto:'Mains libres',hfStop:'Arrêter le mode mains libres',delegating:'Délégation à l\'agent du bureau : ',foot:'L\'audio va de ton navigateur au fournisseur avec un jeton éphémère — le plugin ne frappe que les jetons et tient ce journal.'},
 es:{sub:'Agente de voz en tiempo real. Pulsa, habla y cuelga.',ready:'Listo — tu clave está puesta.',
 setup:'Falta configurar: Panel → Plugins → Voice Agent → Settings: pega tu clave de API de xAI (sirve la misma que usas para Grok imagen/vídeo), o rellena el slug xai-api-key.',
@@ -21,6 +23,7 @@ idle:'Pulsa para hablar',conn:'Conectando…',live:'En línea — habla con norm
 emptyTrans:'Aquí aparecerá la transcripción.',noCalls:'Aún no hay llamadas.',when:'Cuándo',dur:'Duración',turns:'Turnos',calls:'Llamadas',
 mic:'Micrófono denegado — permítelo en el navegador y reintenta.',micNone:'No se detectó micrófono en este dispositivo — usa tu propio equipo.',audio:'Fallo al iniciar el audio en este navegador — prueba Chrome o un Safari reciente.',net:'No se pudo contactar el servicio de voz.',
 prov:'Error del proveedor',disc:'Conexión perdida',tok:'Problema de token — inténtalo de nuevo.',
+eb:'Micrófono bloqueado por la vista integrada',et:'Este panel incrusta el agente en un marco aislado que no puede usar el micrófono (regla del navegador, no un ajuste). Copia este enlace y ábrelo en su propia pestaña — ahí saldrá el permiso del micro.',copy:'Copiar enlace',copied:'Copiado — pégalo en la barra de direcciones',micEmbed:'Micrófono bloqueado por la vista integrada del panel — usa el enlace de pestaña separada de arriba.',
 speak:'El agente habla',listen:'Escuchando',reconnect:'Reconectando…',auto:'Manos libres',hfStop:'Detener el modo manos libres',delegating:'Delegando al agente de escritorio: ',foot:'El audio va de tu navegador al proveedor con un token efímero.'},
 de:{sub:'Echtzeit-Sprachagent. Drücken, sprechen, auflegen.',ready:'Bereit — dein Schlüssel ist hinterlegt.',
 setup:'Einrichtung nötig: Dashboard → Plugins → Voice Agent → Settings: xAI-API-Schlüssel einfügen (der Grok-Bild/Video-Schlüssel reicht) oder Vault-Slug xai-api-key füllen.',
@@ -28,6 +31,7 @@ idle:'Zum Sprechen drücken',conn:'Verbinde…',live:'Live — sprich einfach',e
 emptyTrans:'Hier erscheint das Transkript.',noCalls:'Noch keine Anrufe.',when:'Wann',dur:'Dauer',turns:'Runden',calls:'Anrufe',
 mic:'Mikrofon verweigert — im Browser erlauben und erneut versuchen.',micNone:'Kein Mikrofon an diesem Gerät gefunden — benutze deinen eigenen Rechner.',audio:'Audio-Initialisierung fehlgeschlagen — Chrome oder aktuelles Safari versuchen.',net:'Sprachdienst nicht erreichbar.',
 prov:'Anbieterfehler',disc:'Verbindung verloren',tok:'Token-Problem — nochmals versuchen.',
+eb:'Mikrofon durch die eingebettete Ansicht blockiert',et:'Dieses Dashboard bettet den Agenten in einen isolierten Frame ein, der das Mikrofon nicht nutzen darf (Browser-Regel, keine Einstellungssache). Kopiere diesen Link und öffne ihn in einem eigenen Tab — dort erscheint die Mikrofon-Frage.',copy:'Link kopieren',copied:'Kopiert — in die Adressleiste einfügen',micEmbed:'Mikrofon durch die eingebettete Dashboard-Ansicht blockiert — benutze den separaten Tab-Link oben.',
 speak:'Agent spricht',listen:'Hört zu',reconnect:'Verbinde erneut…',auto:'Freihändig',hfStop:'Freihändig-Modus beenden',delegating:'An den Desktop-Agenten delegiert: ',foot:'Audio läuft direkt vom Browser zum Anbieter mit kurzlebigem Token.'}
 };
 var lang=(navigator.language||'en').slice(0,2).toLowerCase();
@@ -47,6 +51,21 @@ fetch('api/status').then(function(r){return r.json()}).then(function(s){
   if(s.hasKey){banner('ok',T.ready);$('mic').disabled=false;$('btn-auto').style.display='inline-block';}
   else{banner('setup',T.setup);}
 }).catch(function(){banner('err',T.net);});
+var embedded=(function(){try{return window.self!==window.top}catch(e){return true}})();
+var opaque=(function(){try{return String(window.origin)==='null'}catch(e){return true}})();
+if(embedded&&opaque){
+  $('t-eb').textContent=T.eb;$('t-et').textContent=T.et;$('embed-copy').textContent=T.copy;
+  $('embed-url').value=window.location.href;
+  $('embed').style.display='block';
+  $('embed-copy').onclick=function(){
+    var inp=$('embed-url');
+    var done=function(){inp.select();};
+    var ok=false;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inp.value).then(function(){$('embed-copy').textContent=T.copied;},function(){});}
+    inp.select();try{ok=document.execCommand('copy');}catch(e){}
+    if(!navigator.clipboard){if(ok){$('embed-copy').textContent=T.copied;}}
+  };
+}
 loadCalls();
 function loadCalls(){fetch('api/calls').then(function(r){return r.json()}).then(function(j){renderCalls(j.calls||[])}).catch(function(){});}
 function renderCalls(calls){
@@ -134,7 +153,7 @@ function openCall(s){
       }).catch(function(){ scriptCapture();startWs(); });
     }
   }).catch(function(e){
-    if(st.stage==='mic'){var none=e&&(e.name==='NotFoundError'||e.name==='DevicesNotFoundError'||e.name==='OverconstrainedError');banner('err',none?T.micNone:T.mic);}
+    if(st.stage==='mic'){var none=e&&(e.name==='NotFoundError'||e.name==='DevicesNotFoundError'||e.name==='OverconstrainedError');banner('err',none?T.micNone:((embedded&&opaque)?T.micEmbed:T.mic));}
     else{banner('err',T.audio);}
     reset();
   });

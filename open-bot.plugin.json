@@ -2,39 +2,125 @@
   "$schema": "/home/agent/.config/opencode/skills/plugin/open-bot.plugin.schema.json",
   "id": "voice-agent",
   "name": "Voice Agent",
-  "version": "beta-11",
+  "version": "beta-12",
   "description": "Real-time speech-to-speech voice agent as a dashboard tab: press connect, talk out loud, it hears and answers by voice. Browser only, no phone system needed. Includes a call log. First provider: xAI Grok Voice (OpenAI Realtime and Gemini Live planned).",
   "author": "shpaw415",
   "repo": "shpaw415/voice-agent",
   "category": "voice",
-  "tags": ["voice", "speech", "realtime", "assistant", "audio"],
+  "tags": [
+    "voice",
+    "speech",
+    "realtime",
+    "assistant",
+    "audio"
+  ],
   "permissions": {
-    "vaultRead": ["xai"],
-    "vaultCreate": ["xai-api-key"]
+    "vaultRead": [
+      "xai"
+    ],
+    "vaultCreate": [
+      "xai-api-key"
+    ]
   },
   "configs": [
-    { "key": "provider", "label": "Speech-to-speech provider", "type": "enum", "def": "xai", "options": ["xai"] },
-    { "key": "model", "label": "Realtime model", "def": "grok-voice-latest" },
-    { "key": "voice", "label": "Agent voice (provider voice name)", "def": "eve" },
-    { "key": "instructions", "label": "Agent instructions (system prompt)", "def": "You are a friendly, concise voice assistant. Always detect the language the user speaks and answer in that same language. Keep answers short and natural for spoken conversation. You have a delegate_openbot tool connected to the user's open-bot desktop agent: when the caller asks for something that needs real actions or live information, briefly announce it, call the tool with a clear self-contained task, then speak the result naturally." },
-    { "key": "capabilities", "label": "What the open-bot agent can do (told to the voice agent)", "def": "search the web and read pages, automate a desktop browser, read and write files on the desktop, generate images and videos, build 3D models, write and run code, create schedules and recurring jobs, and use installed plugins (price watching, shared calendar, Facebook messages guardian, news trading, web search). It cannot make phone calls or access accounts the user has not connected." },
-    { "key": "delegate_agent", "label": "opencode agent used for delegation (blank = default)", "def": "" },
-    { "key": "delegate_timeout", "label": "Delegation timeout in seconds", "type": "number", "def": "240", "min": 30, "max": 600 },
-    { "key": "xai_api_key", "label": "xAI API key (or fill vault slug xai-api-key)", "type": "secret", "def": "" },
-    { "key": "gateway_base", "label": "API gateway base URL override (blank = provider default)", "def": "" }
+    {
+      "key": "provider",
+      "label": "Speech-to-speech provider",
+      "type": "enum",
+      "def": "xai",
+      "options": [
+        "xai"
+      ]
+    },
+    {
+      "key": "model",
+      "label": "Realtime model",
+      "def": "grok-voice-latest"
+    },
+    {
+      "key": "voice",
+      "label": "Agent voice (provider voice name)",
+      "def": "eve"
+    },
+    {
+      "key": "instructions",
+      "label": "Agent instructions (system prompt)",
+      "def": "You are a friendly, concise voice assistant. Always detect the language the user speaks and answer in that same language. Keep answers short and natural for spoken conversation. You have a delegate_openbot tool connected to the user's open-bot desktop agent: when the caller asks for something that needs real actions or live information, briefly announce it, call the tool with a clear self-contained task, then speak the result naturally."
+    },
+    {
+      "key": "capabilities",
+      "label": "What the open-bot agent can do (told to the voice agent)",
+      "def": "search the web and read pages, automate a desktop browser, read and write files on the desktop, generate images and videos, build 3D models, write and run code, create schedules and recurring jobs, and use installed plugins (price watching, shared calendar, Facebook messages guardian, news trading, web search). It cannot make phone calls or access accounts the user has not connected."
+    },
+    {
+      "key": "delegate_agent",
+      "label": "opencode agent used for delegation (blank = default)",
+      "def": ""
+    },
+    {
+      "key": "delegate_timeout",
+      "label": "Delegation timeout in seconds",
+      "type": "number",
+      "def": "240",
+      "min": 30,
+      "max": 600
+    },
+    {
+      "key": "xai_api_key",
+      "label": "xAI API key (or fill vault slug xai-api-key)",
+      "type": "secret",
+      "def": ""
+    },
+    {
+      "key": "gateway_base",
+      "label": "API gateway base URL override (blank = provider default)",
+      "def": ""
+    }
   ],
   "files": [
-    { "name": "index.html", "source": "server/index.html", "exec": false },
-    { "name": "app.ts", "source": "server/app.ts", "exec": false },
-    { "name": "styles.css", "source": "server/styles.css", "exec": false },
-    { "name": "server", "source": "server/server.ts", "exec": true },
-    { "name": "status", "source": "status/status.ts", "exec": true },
-    { "name": "delegate-worker", "source": "delegate/worker.ts", "exec": true }
+    {
+      "name": "index.html",
+      "source": "server/index.html",
+      "exec": false
+    },
+    {
+      "name": "app.ts",
+      "source": "server/app.ts",
+      "exec": false
+    },
+    {
+      "name": "styles.css",
+      "source": "server/styles.css",
+      "exec": false
+    },
+    {
+      "name": "server",
+      "source": "server/server.ts",
+      "exec": true
+    },
+    {
+      "name": "status",
+      "source": "status/status.ts",
+      "exec": true
+    },
+    {
+      "name": "delegate-worker",
+      "source": "delegate/worker.ts",
+      "exec": true
+    }
   ],
   "dashboard": {
-    "pages": { "entry": "server", "ui": "server/index.html" },
+    "pages": {
+      "entry": "server",
+      "ui": "server/index.html"
+    },
     "tabs": [
-      { "id": "agent", "title": "Voice Agent", "icon": "mic", "kind": "app" }
+      {
+        "id": "agent",
+        "title": "Voice Agent",
+        "icon": "mic",
+        "kind": "app"
+      }
     ]
   },
   "skills": [
