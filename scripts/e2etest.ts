@@ -4,6 +4,10 @@
  * UI_PORT=4747 MOCK_PORT=4799 bun scripts/e2etest.ts
  * Requires: page server running on UI_PORT (the control plane runs it after install).
  */
+if (process.env.VOICE_AGENT_UNSAFE_LEGACY_TEST !== "1") {
+  console.error("Legacy test disabled: it mutates live plugin settings. Use bun test, VOICE_AGENT_TEST_INSTALLED=1 bun test, and bun scripts/routing-live.ts --run instead.");
+  process.exit(1);
+}
 const UI = process.env.UI_PORT || "4747";
 const MOCK = Number(process.env.MOCK_PORT || 4799);
 const BASE = `http://127.0.0.1:${UI}`;

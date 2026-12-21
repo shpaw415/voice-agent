@@ -4,34 +4,20 @@
  * Prints JSON only; never prints a key value.
  */
 const PLUGIN_ID = process.env.OPEN_BOT_PLUGIN_ID || "voice-agent";
-
-type Cfg = { settings?: Record<string, string>; vault?: Record<string, string> };
-let cfg: Cfg = {};
+import {existsSync} from 'node:fs';
+const local=(name:string)=>new URL(`../server/${name}.ts`,import.meta.url);
+const modulePath=(name:string)=>existsSync(local(name))?local(name).href:`/usr/local/bin/ob-plugin-${PLUGIN_ID}-${name}.ts`;
+const {providers,providerConfig,isProvider}:typeof import('../server/providers.ts')=await import(modulePath('providers'));
+const {hasNovaSdk,novaCredentials}:typeof import('../server/nova.ts')=await import(modulePath('nova'));
+let cfg: import('../server/providers.ts').Config = {};
 try {
-  cfg = JSON.parse(await Bun.file(`/home/agent/.config/open-bot/plugin-${PLUGIN_ID}.json`).text());
+  cfg = JSON.parse(await Bun.file(process.env.VOICE_AGENT_CONFIG_FILE || `/home/agent/.config/open-bot/plugin-${PLUGIN_ID}.json`).text());
 } catch {}
-
-const s = cfg.settings ?? {};
-const v = cfg.vault ?? {};
-const clean = (x: unknown): string => String(x ?? "").replace(/\s+/g, "");
-const fromSettings = clean(s.xai_api_key);
-const fromVault = clean(v["xai-api-key"]);
-const fromShared = clean(v["xai"]);
-const key = fromSettings || fromVault || fromShared;
-
-const out = {
-  plugin: PLUGIN_ID,
-  provider: (s.provider || "xai").trim(),
-  model: (s.model || "grok-voice-latest").trim(),
-  voice: (s.voice || "eve").trim(),
-  hasKey: Boolean(key),
-  keySource: fromSettings ? "settings" : fromVault ? "vault" : fromShared ? "shared:xai" : "",
-  vaultSlug: "xai-api-key",
-  sharedSlug: "xai",
-  dashboard: "Dashboards → Voice Agent",
-  hint: key
-    ? "Ready: open the Voice Agent dashboard tab and press the button to talk."
-    : "Missing key: Dashboard → Plugins → Voice Agent → Settings, paste the xAI API key, fill vault slug xai-api-key, or add the shared xAI key on the Config page Keys tab.",
-};
-
-console.log(JSON.stringify(out, null, 2));
+const id=cfg.settings?.provider||'xai';
+const states=Object.entries(providers).map(([name,p])=>{
+  const c=providerConfig(cfg,name as import('../server/providers.ts').Provider);
+  const issue=c.issue||(name==='nova'?(!hasNovaSdk()?'nova_sdk_missing':!novaCredentials(c.key)?'nova_credentials':''):'');
+  return {provider:name,model:c.model,voice:c.voice,hasKey:!!c.key,keySource:c.keySource,issue,hint:p.hint};
+});
+const selected=isProvider(id)?states.find(p=>p.provider===id):{provider:null,issue:'unknown_provider'};
+console.log(JSON.stringify({plugin:PLUGIN_ID,...selected,dashboard:'Dashboards → Voice Agent',liveVerified:false,providers:states},null,2));

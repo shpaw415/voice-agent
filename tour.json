@@ -1,0 +1,43 @@
+{
+  "id": "voice-agent-tour",
+  "title": { "en": "Guided tour", "fr": "Visite guidée" },
+  "version": 1,
+  "steps": [
+    {
+      "id": "start-call",
+      "page": "app:agent",
+      "target": "agent.new-conversation",
+      "title": { "en": "Start a conversation", "fr": "Démarrer une conversation" },
+      "description": {
+        "en": "Press New conversation, allow the microphone, then just talk. Press the button again to hang up.",
+        "fr": "Appuie sur Nouvelle conversation, autorise le micro, puis parle simplement. Rappuie sur le bouton pour raccrocher."
+      },
+      "advance": "next",
+      "highlight": "circle"
+    },
+    {
+      "id": "live-transcript",
+      "page": "app:agent",
+      "target": "agent.transcript",
+      "title": { "en": "Follow the transcript", "fr": "Suivre la transcription" },
+      "description": {
+        "en": "Your words and the agent's spoken replies appear here live while you talk.",
+        "fr": "Tes mots et les réponses parlées de l'agent apparaissent ici en direct pendant que tu parles."
+      },
+      "advance": "next",
+      "highlight": "circle"
+    },
+    {
+      "id": "past-conversations",
+      "page": "app:agent",
+      "target": "agent.history",
+      "title": { "en": "Find past conversations", "fr": "Retrouver les conversations passées" },
+      "description": {
+        "en": "Transcripts are saved, not audio. Open a conversation in this list to read it again.",
+        "fr": "Les transcriptions sont conservées, pas l'audio. Ouvre une conversation dans cette liste pour la relire."
+      },
+      "advance": "ready",
+      "highlight": "circle"
+    }
+  ]
+}
