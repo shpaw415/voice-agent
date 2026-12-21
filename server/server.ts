@@ -19,20 +19,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { timingSafeEqual } from "node:crypto";
 import { join } from "node:path";
-const policyFile = new URL("./policy.ts", import.meta.url);
-const { voiceInstructions, calendarContext, DELEGATE_DESCRIPTION } = await import(
-  existsSync(policyFile) ? policyFile.href : "/usr/local/bin/ob-plugin-voice-agent-policy.ts"
-);
-const catalogFile = new URL("./catalog.ts", import.meta.url);
-const { loadPluginCatalog, catalogContext } = await import(
-  existsSync(catalogFile) ? catalogFile.href : "/usr/local/bin/ob-plugin-voice-agent-catalog.ts"
-);
-
 const PLUGIN_ID = process.env.OPEN_BOT_PLUGIN_ID || "voice-agent";
 function modulePath(name: string) {
   const local = new URL(`./${name}.ts`, import.meta.url);
   return existsSync(local) ? local.href : `/usr/local/bin/ob-plugin-${PLUGIN_ID}-${name}.ts`;
 }
+const { voiceInstructions, calendarContext, DELEGATE_DESCRIPTION }: typeof import('./policy.ts') = await import(modulePath('policy'));
+const { loadPluginCatalog, catalogContext }: typeof import('./catalog.ts') = await import(modulePath('catalog'));
 const { providers, isProvider, providerConfig, optionId, languageProfile, selectConversationLanguage, conversationLanguageInstruction }: typeof import('./providers.ts') = await import(modulePath('providers'));
 const { protocol, pcm64, audioOut }: typeof import('./protocol.ts') = await import(modulePath('protocol'));
 const { connectSocket }: typeof import('./connect.ts') = await import(modulePath('connect'));
