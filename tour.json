@@ -1,43 +1,92 @@
 {
-  "id": "voice-agent-tour",
-  "title": { "en": "Guided tour", "fr": "Visite guidée" },
-  "version": 1,
+  "id": "voice-guide",
+  "title": {
+    "en": "Voice Agent guide",
+    "fr": "Visite de Voice Agent"
+  },
+  "version": 7,
   "steps": [
     {
-      "id": "start-call",
+      "id": "preferences",
       "page": "app:agent",
-      "target": "agent.new-conversation",
-      "title": { "en": "Start a conversation", "fr": "Démarrer une conversation" },
-      "description": {
-        "en": "Press New conversation, allow the microphone, then just talk. Press the button again to hang up.",
-        "fr": "Appuie sur Nouvelle conversation, autorise le micro, puis parle simplement. Rappuie sur le bouton pour raccrocher."
+      "target": "preferences",
+      "title": {
+        "fr": "Réglages",
+        "en": "Settings"
       },
-      "advance": "next",
-      "highlight": "circle"
+      "description": {
+        "fr": "Sélectionnez le Relais Tool Factory pour réutiliser les outils. La voix demande uniquement les précisions manquantes.",
+        "en": "Select the Tool Factory relay to reuse tools. Voice asks only for missing details."
+      }
     },
     {
-      "id": "live-transcript",
+      "id": "wake",
       "page": "app:agent",
-      "target": "agent.transcript",
-      "title": { "en": "Follow the transcript", "fr": "Suivre la transcription" },
-      "description": {
-        "en": "Your words and the agent's spoken replies appear here live while you talk.",
-        "fr": "Tes mots et les réponses parlées de l'agent apparaissent ici en direct pendant que tu parles."
+      "target": "wake",
+      "title": {
+        "fr": "Veille locale",
+        "en": "Local standby"
       },
-      "advance": "next",
-      "highlight": "circle"
+      "description": {
+        "fr": "Activez la veille ici ou dans la bulle du mode classique. Au premier usage, répétez la phrase deux fois avec une pause. Le modèle est sauvegardé automatiquement dans ce navigateur. Attendez le bleu avant de parler.",
+        "en": "Enable standby here or in the Classic bubble. On first use repeat the phrase twice with a pause. This browser saves the profile automatically. Wait for blue before speaking."
+      }
     },
     {
-      "id": "past-conversations",
+      "id": "microphone",
       "page": "app:agent",
-      "target": "agent.history",
-      "title": { "en": "Find past conversations", "fr": "Retrouver les conversations passées" },
-      "description": {
-        "en": "Transcripts are saved, not audio. Open a conversation in this list to read it again.",
-        "fr": "Les transcriptions sont conservées, pas l'audio. Ouvre une conversation dans cette liste pour la relire."
+      "target": "microphone",
+      "title": {
+        "en": "Voice call",
+        "fr": "Appel vocal"
       },
-      "advance": "ready",
-      "highlight": "circle"
+      "description": {
+        "en": "After setup, press once to start and again to end. Audio goes to the selected provider (xAI or OpenAI). This tour leaves your microphone off.",
+        "fr": "Après configuration, appuyez pour démarrer puis pour raccrocher. Le son est transmis au service choisi (xAI ou OpenAI). Cette visite laisse le micro éteint."
+      }
+    },
+    {
+      "id": "hands-free",
+      "page": "app:agent",
+      "target": "hands-free",
+      "title": {
+        "en": "Hands-free",
+        "fr": "Mains libres"
+      },
+      "description": {
+        "en": "This mode reconnects automatically after interruptions. Use Stop hands-free to end it.",
+        "fr": "Ce mode se reconnecte après une interruption. Le bouton Arrêter le mode mains libres y met fin."
+      }
+    },
+    {
+      "id": "transcript",
+      "page": "app:agent",
+      "target": "transcript",
+      "title": {
+        "en": "Transcript",
+        "fr": "Transcription"
+      },
+      "description": {
+        "en": "Read the conversation here during the call.",
+        "fr": "Suivez ici la conversation pendant l’appel."
+      }
+    },
+    {
+      "id": "history",
+      "page": "app:agent",
+      "target": "history",
+      "title": {
+        "en": "Call history",
+        "fr": "Historique"
+      },
+      "description": {
+        "en": "Review recent call times, duration and turn counts here.",
+        "fr": "Consultez ici les horaires, les durées et le nombre d’échanges des appels récents."
+      }
     }
-  ]
+  ],
+  "description": {
+    "en": "Explore voice controls without starting a call.",
+    "fr": "Découvrez les commandes vocales sans lancer d’appel."
+  }
 }

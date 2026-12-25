@@ -50,6 +50,9 @@ const pairs: [string, string, number, string][] = [
 ];
 
 let fail = 0;
+if(!src.includes(".forecastLead{color:var(--tx);background:var(--card)")||
+   !src.includes(".voiceCard[data-color=true] .cityHint{color:inherit}"))fail++
+pairs.push(["tx","card",4.5,"prévision sélectionnée sur carte colorée"])
 for (const [themeName, v] of [["light", light], ["dark", dark]] as [string, Record<string, string>][]) {
   console.log(`— thème ${themeName} —`);
   for (const [fg, bg, min, label] of pairs) {

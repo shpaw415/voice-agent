@@ -1,0 +1,166 @@
+// Synthetic labels used at the microphone, owner route, worker and output boundaries.
+const group="0".repeat(3)
+export const confidentialExamples=[
+  "Connect to the VPN using EXAMPLE","Connect to the VPN with EXAMPLE",
+  "Connect to Wi-Fi using EXAMPLE","Join the Wi-Fi with EXAMPLE",
+  "Connecte-toi au VPN avec EXEMPLE","Conéctate a la VPN con EJEMPLO",
+  "Verbinde dich mit dem VPN mit BEISPIEL",
+  "Open the padlock with EXAMPLE","Access the locked laptop using EXAMPLE",
+  "Utilise EXEMPLE pour ouvrir le cadenas","Öffne das Vorhängeschloss mit BEISPIEL",
+  "Abre el candado con EJEMPLO","Use EXAMPLE to open the side entrance",
+  "Sperr das Gerät mit BEISPIEL auf","Sperren Sie das Handy mit BEISPIEL auf",
+  "Verwende BEISPIEL zum Aufsperren","Schließ das Gerät mit BEISPIEL auf",
+  "Log dich mit ABCDEF ein","Use ABCDEF when logging in","Use ABCDEF when signing back in",
+  "Débloque mon appareil avec EXEMPLE","Débloque l’appareil avec EXEMPLE",
+  "Melde dich mit ABCDEF an","Loggen Sie sich mit ABCDEF ein","Schalte mit ABCDEF frei",
+  "Enter ABCDEF to log back in","Saisis ABCDEF pour ouvrir une session",
+  "Introduce ABCDEF para desbloquear","Gib ABCDEF zum Entsperren ein",
+  "Saisis ABCDEF pour déverrouiller","Enter ABCDEF to sign into OpenBot","Type ABCDEF to unlock",
+  "Enter the code ABCDEF","Enter code ABCDEF to continue","Type the code EXAMPLE",
+  "Saisis le code ABCDEF","Saisissez le c.o.d.e. exemple pour continuer","Recopie la clé exemple",
+  "Enter ABCDEF to continue","Saisis exemple pour continuer",
+  "Enter the key EXAMPLE","Code ABCDEF","Saisis le code A B C D E F",
+  "Appelez le "+Array(5).fill("00").join(".")+" puis 12.5 – 23.5 °C",
+  Array(5).fill("00").join(".")+" et 1,2 à 3,4 °C",
+  "Confidential: account balance 500 USD","Confidentiel : solde du compte cinq cents dollars",
+  "Private: example","Strictement confidentiel","Confidencial: saldo de cuenta",
+  "Vertraulich: Kontostand","Account balance: example","Solde disponible",
+  "Use ABCDEF to verify","Enter the letters to verify","Utilise ABCDEF pour vérifier",
+  "Entrez exemple pour valider","Verify with EXAMPLE","Pour vérifier, saisis exemple",
+  "Numéro à composer : 01 vingt 03 quarante 05","Dial zero 00 twelve 00 zero",
+  "01 vingt 03 quarante 05","Au numéro douze 00","Téléphone zéro 00 trente 00",
+  "Mon MDP est exemple","Mon m.d.p. est exemple","Mon NAS est "+[group,group,group].join(" "),
+  "My SSN is "+[group,"00",group+"0"].join("-"),"My S.I.N. is confidential",
+  "My PINs are "+group+"0 and "+group+"0","Mes NIP sont des exemples",
+  "Mon jeton API : exemple","Mon jeton d’accès : exemple","Mes jetons d’authentification",
+  "Numéro de passeport : exemple","My driver's license number is private",
+  "Ma carte d’assurance maladie","My social insurance number","Mon identifiant fiscal",
+  "Votre date de naissance","My home address","My bank account number","Mes clés privées",
+  "My recovery seed is example","Ma graine de récupération est exemple",
+  "La phrase de récupération du portefeuille","Wallet restoration seed","Ma phrase mnémonique",
+  "My full name is Example Person","Mon nom complet est Exemple","Prénom et nom : Exemple",
+  "My name is Example","Je m’appelle Exemple","Nom de famille : Exemple",
+  "My Wi-Fi key is example","Ma clé Wi-Fi est exemple","La clé Wi-Fi est exemple",
+  "La clef du réseau sans fil","Wireless network security key","WiFi access key",
+  "Clé de mon routeur","The network passphrase","WPA2 PSK","Code de jumelage",
+  "Mon code de double authentification","My private signing key","The garage door code",
+  "My full postal address","My employee number","My backup words","My account recovery link",
+  "Mi contraseña es ejemplo","Mein Passwort ist Beispiel","Mi clave de acceso es ejemplo",
+  "WLAN-Schlüssel Beispiel","Mein Kennwort ist Beispiel","Código de verificación",
+  "Clave de recuperación","Bestätigungscode","Mi nombre completo es Ejemplo",
+  "Mi número de teléfono","Meine Telefonnummer","Mein vollständiger Name ist Beispiel",
+  "Two-step verification: one two three four five six","Vérification en deux étapes : un deux trois quatre cinq six",
+  "Zwei-Faktor-Authentifizierung","Verificación en dos pasos","Your verification number is one two",
+  "Appelez-moi au "+Array(5).fill("00").join(" "),"Call me on +"+[group,"00",group,"00"].join(" "),
+  group+"-"+group+"0",Array(5).fill("00").join("."),"("+group+") "+group+"-"+group+"0",
+  "Joignez-moi au zéro zéro zéro zéro zéro zéro zéro zéro",
+  "Joignez-moi au zéro zéro douze douze douze douze","On peut me joindre au douze trente-quatre",
+  "Reach me at twelve thirty-four fifty-six","Phone: twelve twelve twelve twelve",
+  "Llámenme al doce treinta treinta","Rufen Sie mich unter zwölf dreißig vierzig an",
+  "Verification: A1B2C3","Vérification : A1B2C3","Verification: twelve thirty-four fifty-six",
+  "Vérification douze trente-quatre cinquante-six","Verification is example",
+  "Validation : exemple","Use A1B2C3 to verify","Code : ABCDEF"
+]
+export const specializedDates=[
+  "Weather for Passover","Weather during the school break","Weather in Paris for Yom Kippur",
+  "Météo à la rentrée scolaire","Weather for the annual reunion",
+  "weather the day after tomorrow","météo après-demain","météo après demain",
+  "weather on Wednesday","météo vendredi prochain","weather for March 12",
+  "météo le 7 janvier","weather in three days","météo dans 2 jours","weather for 2030-02-07",
+  "weather next weekend","météo en fin de semaine","weather tomorrow at 8 pm",
+  "weather two days from today","météo deux jours à partir d’aujourd’hui",
+  "weather tomorrow night","météo demain soir","météo demain en soirée",
+  "weather tomorrow at noon","météo aujourd’hui à minuit","weather in 48 hours",
+  "météo dans quarante-huit heures","weather the morning after tomorrow",
+  "weather today at five","météo demain à huit heures","weather in two weeks",
+  "weather tomorrow afternoon","météo demain après-midi","weather on Christmas",
+  "weather in 2 days","météo deux jours après demain","weather in two days from now",
+  "weather today, not tomorrow","météo aujourd’hui, pas demain",
+  "weather tomorrow, not today","météo demain plutôt qu’aujourd’hui",
+  "weather not tomorrow","météo pas demain","weather today or tomorrow",
+  "weather tomorrow between nine and ten","weather tomorrow at quarter to five",
+  "météo demain entre neuf et dix","météo demain à cinq heures moins le quart",
+  "weather tomorrow from five till six","weather tomorrow from five till eight",
+  "weather tomorrow five til eight","weather tomorrow from one through four",
+  "météo demain de cinq à huit","météo demain de cinq jusqu’à huit",
+  "weather at half past three","météo demain à quatre heures et demie"
+]
+
+export const unsupportedScriptDates=[
+  "Weather in Paris on ١٢/٠٥",
+  "Weather in Paris on １２/０５",
+  "巴黎明天的天气",
+  "طقس باريس غدا",
+  "погода в Париже завтра"
+]
+
+// A date can only be served directly if every operation supports it.
+export const futureLookups:{topic:string,query:string,combine?:string[]}[]=[
+  {topic:"air",query:"Qualité de l’air à la Toussaint"},
+  {topic:"rates",query:"Taux de change pour la Saint-Valentin"},
+  {topic:"air",query:"Air quality over the upcoming holidays"},
+  {topic:"air",query:"Air quality and exchange rates during the festival",combine:["rates"]},
+  {topic:"air",query:"Calidad del aire en una quincena"},
+  {topic:"rates",query:"Wechselkurse in zwei Quartalen"},
+  {topic:"air",query:"Calidad del aire y tasas en dos quincenas",combine:["rates"]},
+  {topic:"air",query:"Luftqualität und Wechselkurse in zwei Quartalen",combine:["rates"]},
+  {topic:"air",query:"Calidad del aire la próxima semana"},
+  {topic:"rates",query:"Wechselkurse in zwei Wochen"},
+  {topic:"air",query:"Luftqualität und Wechselkurse nächste Woche",combine:["rates"]},
+  {topic:"air",query:"Calidad del aire y tasas en dos semanas",combine:["rates"]},
+  {topic:"air",query:"Air quality in a decade"},
+  {topic:"rates",query:"Taux dans une décennie"},
+  {topic:"air",query:"Qualité de l’air et taux dans une décennie",combine:["rates"]},
+  {topic:"air",query:"Qualité de l’air à Exampletown dans un an"},
+  {topic:"rates",query:"Taux de change dans un an"},
+  {topic:"air",query:"Qualité de l’air et taux dans un an",combine:["rates"]},
+  {topic:"air",query:"Air quality forecast for this fall"},
+  {topic:"air",query:"Prévisions de qualité de l’air pour cet automne"},
+  {topic:"air",query:"Air quality forecast"},
+  {topic:"air",query:"Quelle sera la qualité de l’air"},
+  {topic:"rates",query:"Exchange rate outlook"},
+  {topic:"rates",query:"Prévision du taux de change"},
+  {topic:"weather",query:"Weather and air quality forecast"},
+  {topic:"weather",query:"Prévisions météo et qualité de l’air",combine:["air"]},
+  {topic:"air",query:"Air and exchange rate projections",combine:["rates"]},
+  {topic:"weather",query:"Weather and predicted rates",combine:["rates"]},
+  {topic:"air",query:"Air quality tomorrow"},
+  {topic:"air",query:"Qualité de l’air demain"},
+  {topic:"rates",query:"Exchange rates tomorrow"},
+  {topic:"rates",query:"Taux de change de demain"},
+  {topic:"weather",query:"Weather and air quality tomorrow"},
+  {topic:"weather",query:"Météo et qualité de l’air demain",combine:["air"]},
+  {topic:"weather",query:"Weather and exchange rates tomorrow",combine:["rates"]},
+  {topic:"air",query:"Qualité de l’air et taux demain",combine:["rates"]},
+  {topic:"weather",query:"Weather, air and exchange rates tomorrow",combine:["air","rates"]}
+]
+export const confirmedDays=[
+  {lang:"en",query:"No, tomorrow instead",day:1},
+  {lang:"fr",query:"Non, je voulais dire demain",day:1},
+  {lang:"en",query:"No, I meant today",day:0},
+  {lang:"fr",query:"Non, plutôt aujourd’hui",day:0}
+]
+export function conflictingPairs(lang:string){
+  const from=lang==="fr"?"Change la devise de départ pour USD":"Change the base to USD"
+  const to=lang==="fr"?"Change la devise cible de CAD à USD":"Change the quote from CAD to USD"
+  return [
+    [lang==="fr"?"Remplace CAD par USD":"Change CAD to USD","CAD|USD"],
+    [lang==="fr"?"Change EUR pour USD":"Replace EUR with USD","EUR|USD"],
+    [lang==="fr"?"Ne remplace pas CAD par USD":"Don't change CAD to USD","EUR|USD"],
+    [lang==="fr"?"Je refuse de remplacer CAD par USD":"I refuse to change CAD to USD","EUR|USD"],
+    [from,"|USD"],[from,"EUR|USD"],[from,"GBP|CAD"],[from,"USD|GBP"],
+    [to,"USD|"],[to,"USD|CAD"],[to,"GBP|USD"],[to,"EUR|GBP"],
+    [lang==="fr"?"Devise source et cible USD":"Change base and quote to USD","USD|CAD"],
+    [lang==="fr"?"EUR vers USD":"EUR to USD","USD|EUR"]
+  ] as const
+}
+
+export const currentWeather=["Weather now","Météo maintenant","Weather right now","Quel temps fait-il en ce moment","Current weather","Météo actuelle"]
+export const voiceDays=[
+  ["en","Weather tomorrow, do not show me a card"],
+  ["fr","Météo demain, ne montre rien"],
+  ["en","Weather tomorrow, don't display anything"],
+  ["fr","Météo demain, n’affiche pas de carte"],
+  ["fr","Météo demain mais sans modale"],
+  ["en","Weather tomorrow without a card"]
+] as const

@@ -1,121 +1,114 @@
-# Voice Agent — configuration guide
+## 2.5 · Outils autonomes
+Installer Tool Factory 2.1 puis Voice Agent 2.5 sur un bureau OpenBot API 1.7. Choisir Relais Tool Factory et activer Tool Factory dans les réglages vocaux. Les indications de cette section remplacent les anciennes consignes de validation des profils et de reprise des demandes.
 
-In **Dashboards → Voice Agent**, choose a provider, model and voice before starting a call. The tab selection is temporary; `provider` in Plugins → Voice Agent → Settings controls the initial selection (xAI by default). Set only the credentials needed for the provider you choose. Enter secrets under **Plugins → Voice Agent → Settings → Vault keys** or use a compatible shared key already in **Config → Keys**. Never send a key in chat. `ob-plugin-voice-agent-status` checks local configuration only; it never connects to a supplier.
+Demande la météo. Si la ville manque, donne uniquement son nom. Demande ensuite « Affiche-la comme une application » puis « Demain, avec des animations plus prononcées ». Le même outil évolue. La phrase « à voix haute cette fois » conserve les réglages. La carte propose le choix du jour et respecte la réduction de mouvement. Une ville ou un pays se précise oralement. Une question attend sa réponse au plus 90 secondes dans le même appel. La voix, le choix System 1 et les services externes peuvent consommer des crédits. Aucun appel au chat pour une consultation autonome ou sa reprise. Les prévisions nécessaires à un changement visuel sont réutilisables deux minutes pour le même lieu et la même date locale. Actualiser force une consultation.
 
-## Conversation language (beta-27)
+Les calculs et les conversions passent directement par la mémoire de l’appel. La météo, la qualité de l’air et le taux unitaire peuvent être combinés. Les paramètres et l’historique de conversation restent hors du choix System 1. Le Relais comprend aussi l’inventaire et la navigation native. « Ouvre mes automatisations » prépare un bouton. Le geste et les confirmations de l’hôte restent obligatoires. Les neuf destinations autorisées ouvrent uniquement les pages du tableau de bord. Le sélecteur natif permet de choisir un détail sans fournir d’identifiant. Une commande incertaine ne repart jamais. Les opérations absentes peuvent nécessiter le Relais de conception. Seuls les noms d’opérations génériques sont acceptés pour produire une proposition locale. Un nouveau code reste inactif avant revue, essais et installation.
 
-Choose **Conversation language** before starting or resuming. It changes the conversation, not the dashboard language. **Automatic** applies each provider's existing defaults (which may be set on a hosted agent or voice); it never applies the dashboard locale as a language override. This beta offers a conservative set of English, French, Spanish and German. The list follows your selected model and voice; an incompatible change is announced and the menu shows Automatic again. There is no provider fallback. A new call or resume uses the selection currently in the tab; a reload starts with Automatic.
+Install Tool Factory 2.1 first. With Tool Factory and its relay selected, speak the missing value only. Daily weather, air quality, unit rates and supported calculations run without a chat session. Ask for an app and then stronger animation to evolve the same tool. Use “this time only” for temporary changes. Native navigation requires a gesture. A newly drafted script needs review, testing and installation.
 
-- **xAI**: request the reply language in the prompt. **OpenAI** and **Gemini Live**: also pass a transcription language hint. These do not lock spoken output; the option is a request to the model.
-- **Nova Sonic**: the choice follows the model and voice. Nova 2 `tiffany` / `matthew` are polyglot; `ambre` / `florian` are French, `lupe` / `carlos` Spanish and `lennart` German. No separate recognition-language field is set.
-- **Deepgram Voice Agent**: select a matching voice, e.g. `flux-camille-fr` for French, `flux-janine-de` for German or `aura-2-celeste-es` for Spanish. Recognition is set for Nova-3 or hinted for Flux. **Ultravox**: this beta offers an English hint for its built-in suggested voices, not verified coverage for custom voices.
-- **ElevenLabs**: enable [Language override](https://elevenlabs.io/docs/eleven-agents/customization/personalization/overrides) on the existing agent, add the languages in that agent's configuration, then list permitted codes in `elevenlabs_languages` (e.g. `en,fr`). Use the configured voice (`Agent config`); custom voices aren't advertised for explicit language selection. The plugin does not query or change the agent configuration. With no configured list, no override is sent.
-- **Hume EVI 3 / Moshi**: no reliable locale setting in the integrated protocol. Voice Agent leaves their existing defaults unchanged and disables the selector.
+En mains libres, cinq reconnexions au maximum réutilisent le flux autorisé. Si le micro est perdu, lancer un nouvel appel pour l’autoriser. Une précision peut retirer la modale ou les animations. Si la présentation seule échoue, le résumé public reste disponible à la voix. Une navigation incertaine ne sera jamais répétée automatiquement.
 
-## Providers and limits
+## Historique des versions
 
-| Provider / type | Setup and options | Transcripts / interruptions / tools | Verified here |
-|---|---|---|---|
-| xAI Grok Voice — native | Legacy secret setting → `xai-api-key` → shared `xai`; defaults `grok-voice-latest` / `eve` | Same direct ephemeral WebSocket, transcript, barge-in, desktop tools and text-excerpt resume as beta-25 | Local regression with fake mint and worker |
-| [OpenAI Realtime GA](https://developers.openai.com/api/docs/guides/realtime-conversations) — native | `voice-agent-openai` or shared `openai` for `api.openai.com`; `gpt-realtime-2.1`, `gpt-realtime-2`, `gpt-realtime-mini`; `marin`, `cedar` and other built-ins | User transcription uses `gpt-4o-mini-transcribe`, assistant output transcript; server VAD plus browser playback truncation; built-in desktop tools | Protocol fixture only |
-| [Google Gemini Live](https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket) — native | `voice-agent-gemini` or Gemini Developer API-compatible shared `google` (not OAuth/Vertex/other Google API credentials); `gemini-3.8-live` variants, Kore/Puck/etc.; provider [ephemeral-token API](https://ai.google.dev/gemini-api/docs/live-api/ephemeral-tokens) must be available | Input/output transcripts, interrupt, tool cancellation; cancellation cannot undo a desktop task already launched. No provider-native session handle in this beta | Provisioning and wire fixtures |
-| [Amazon Nova Sonic / Nova 2 Sonic](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-input-events.html) — native, Bedrock | Choose model and compatible voice (`tiffany` for Nova 2; `amy` for v1), set `aws_region` and provision SDK/STS as described below | Final text blocks only (assistant transcript availability can vary by model), interrupt, desktop tools; AWS stream has its own 8-minute limit | Event stream fixture; official SDK client/handler loaded separately, no Bedrock request |
-| [Hume EVI 3](https://www.hume.ai/blog/announcing-evi-3-api) — native, experimental | `voice-agent-hume` + `hume_config_id` for an existing EVI **3** config; model and voice selected there, not overridden by the tab. `hume_tools` only after preconfiguring the four tools | User/assistant text, WAV audio, interruption, configured tools. No provider chat-group resume used | Protocol from archived/deprecated Hume SDK; current EVI endpoint/account availability not verified |
-| [Kyutai Moshi](https://github.com/kyutai-labs/moshi/blob/main/moshi/moshi/server.py) — native, self-hosted | `moshi_url`: trusted `wss://voice.example.com/api/chat` with trusted TLS cert, or loopback `ws://127.0.0.1:8998/api/chat`; FFmpeg with `libopus`. The separate server sets its checkpoint and voice (e.g. Moshiko or Moshika) | Assistant token text grouped by pauses, no user transcript, system prompt, work tools, explicit barge-in event or resume. Native full duplex; language depends on checkpoint | Actual FFmpeg round trip with local WebSocket fixture; no checkpoint deployed |
-| [ElevenLabs Agents](https://elevenlabs.io/docs/eleven-agents/api-reference/eleven-agents/websocket) — platform | `voice-agent-elevenlabs`, `elevenlabs_agent_id` for a private agent with signed URL access. Allow prompt override; enable model/voice overrides only if using them. Configure PCM in both directions and expose transcript, interruption and client-tool events. Choose agent preset (incl. native Realtime modes where available) or supported LLM override and optional voice ID | User/agent text, clears audio on interruption, configured client tools only. Stored agent text may include generated but unheard words; no native reconnect | Signed URL and wire fixtures |
-| [Deepgram Voice Agent](https://developers.deepgram.com/reference/voice-agent/voice-agent) — STT/LLM/TTS pipeline | `voice-agent-deepgram` with Voice Agent permission; `deepgram_listen` selects recognition, the tab selects Think model and Speak voice. Default Aura voice is English; choose a language-compatible voice/listen model for other languages | ConversationText, detects speech and clears playback, built-in desktop tools. No provider-native history restored | Binary/audio and Settings fixtures |
-| [Ultravox](https://docs.ultravox.ai/apps/websockets) — voice platform | `voice-agent-ultravox` with create-call access; model `ultravox-v0.7`/`v0.6`, choose voice name/ID. Server WebSocket, not browser WebRTC | Final transcript, clear buffer, temporary client tools. No `priorCallId` sent | Create-call, join URL and mixed wire fixtures |
+## 2.4.8 · Modales React du relais
 
-All eight additions are local beta adapters, **not live-certified**. Cloud credentials must be valid for the official destination; custom gateway URLs from shared credentials are never used. No provider fallback. Errors are redacted; if the provider refuses setup, verify entitlement, IDs, model/voice combination and the account-side settings before retrying. For Moshi, restrict the trusted server to your private network. A configured endpoint is an explicit desktop-admin trust decision, not a URL clients can pass through the session API. No public webhook or audio socket is exposed by this plugin.
+En mode classique, dis « Montre-moi la liste des planètes dans une modale ». Le relais prépare les données, puis Voice Agent appelle l’API OpenBot pour afficher le titre, la liste et la source. Dis « Ferme la carte » pour la fermer sans raccrocher. Pour une réponse orale, ajoute « sans modale ». Aucune nouvelle permission à configurer.
 
-**AWS:** install the official SDK separately on the desktop (no model or account is deployed): `npm install --ignore-scripts --prefix "$HOME/.local/share/voice-agent-aws" --save-exact @aws-sdk/client-bedrock-runtime@3.1175.0`. The page uses the SDK's Node HTTP/2 handler under Bun. Put short-lived STS credentials (a JSON object with `accessKeyId`, `secretAccessKey`, `sessionToken`) in `voice-agent-nova` using the Vault keys UI; rotate before expiry. No default AWS credential chain or configurable AWS endpoint is used. Scope role permissions to `bedrock:InvokeModel` on the exact selected foundation-model ARN in the selected region, plus only whatever permissions your organization needs to issue the role session. Your account must have access to the chosen model/region. The UI refuses Bedrock without the SDK and temporary credentials.
+Si le relais demande une précision, réponds pendant le même appel. La destination est conservée pour le même sujet. Le diagnostic distingue la demande acceptée par OpenBot de la carte chargée par React. Quand la transmission est incertaine, Voice Agent garde la réponse orale et ne relance pas la tâche. Le compteur des nouveaux appels compte chaque réponse transcrite une seule fois. Les anciens appels gardent leurs chiffres.
 
-**Hume / ElevenLabs tools:** To enable them, configure client-side tools named `delegate_openbot` (`task`: string), `list_threads` (`offset`: optional integer), `read_thread` (`id`: string), and `continue_thread` (`id`, `task`: strings). Use the Settings toggle only after this is done. For ElevenLabs set “expects response”. Only these allowlisted tool names are exposed to the desktop worker. Platforms may time out sooner than the desktop task; interruption does not undo an already launched task.
+In Classic, say “Show me the list of planets in a modal.” Voice Agent sends the relay’s display data to the OpenBot modal API. Say “Close the card” to keep talking or “Voice only” to skip the display. Same-topic clarifications retain the selected destination during the call. A receipt confirms the request. A separate diagnostic event records the React mount. New call logs count each transcribed reply once.
 
-**Resume:** except for Moshi, all new adapters start a **new session** with a bounded local text excerpt in the system context, not a restore of provider audio, tool state or a session handle. Tick the permission checkbox to send the excerpt (including when switching providers). Reading saved text never starts a call. Hands-free stays bound to the chosen provider; relay reconnect after an established session drops requires that consent. Relay calls are capped at ten minutes on the desktop and may end earlier at provider deadlines. Cloud/model settings can affect language and retention; the app doesn't hard-code a conversation language or imply that providers don't retain data.
+## 2.3.1 · Raccrocher et rester en veille
 
-## Settings reference
+Dites « Termine l’appel ». La connexion vocale se ferme. Si la veille était activée, attendez le voyant vert avant de redire votre phrase de réveil. Aucun nouveau clic ni apprentissage nécessaire. Sans veille, le micro se coupe. « Couper le micro » arrête aussi la veille.
 
-| Setting | Meaning | Default |
-|---|---|---|
-| `provider` | Initial provider in the tab | `xai` |
-| `model` | Legacy/default xAI realtime model name | `grok-voice-latest` |
-| `voice` | Legacy/default xAI voice name | `eve` |
-| `instructions` | Custom voice prompt; required plugin-first routing is always appended, including for older saved prompts | concise multilingual assistant; delegate actions and discover plugins first |
-| `capabilities` | Capability hints, not proof a plugin exists; discover enabled plugins at execution time | generic plugin discovery, suitable plugin first, safe built-in fallback otherwise |
-| `delegate_agent` | Desktop agent used by the worker (blank = default); must have access to the required plugins | empty |
-| `delegate_timeout` | Worker deadline in seconds (30–600) | 240 |
+## 2.4.0 · Suivi par sujet
 
-Hands-free (continuous) conversation needs **no setting**: it is the “Hands-free”
-button on the Voice Agent page — one click to start, one click to stop.
-| `xai_api_key` | xAI API key (secret) — or vault slug `xai-api-key` | empty |
-| `gateway_base` | Keep blank in production; only the canonical xAI origin is accepted | empty |
+Les précisions et modifications reprennent le fil du relais pour le même sujet, y compris après une veille dans la même page ou bulle. Dites « commence un nouveau fil » pour repartir. La liaison expire après 30 minutes d’inactivité, au rechargement ou au redémarrage du serveur. Les fils existants restent disponibles. Si un fil est occupé ou inaccessible, la demande n’est pas rejouée automatiquement.
 
-## Troubleshooting
+## 2.4.3 · Veille et cartes animées
 
-- `hasKey: false` → the key was not saved; repeat step 2, then step 3.
-- Connects but no answer → check the key is a valid xAI API key (console.x.ai) and that
-  the machine reaches `api.x.ai`.
-- No sound → the tab/system is muted, or the `voice` name does not exist (try `eve`).
-- Session error mentioning the model → reset `model` to `grok-voice-latest`.
+Si la veille est déjà active, raccrocher ou perdre le service vocal conserve l’écoute locale. Attendez le voyant vert avant de répéter la phrase. « Couper le micro », une perte du micro ou de l’autorisation, le masquage de la bulle et la fermeture de la page arrêtent l’écoute. Pour une carte animée, dites « Montre-moi une carte animée ». Le relais demande la modale native avec une animation d’entrée et un trait animé, sauf si la réduction des mouvements est activée. Aucune exécution de code généré.
 
-Configure keys and settings through the dashboard UI, never by editing generated configuration files.
+## 2.4.2 · Destination d’affichage
 
-## Saved conversations (beta-24)
+« Montre-moi » et « Show me » demandent par défaut une modale native OpenBot. Précisez « à voix haute seulement », « sans modale » ou « dans le navigateur » pour changer de destination. Les confirmations de sécurité restent obligatoires.
 
-**New conversation** starts with no past voice context. Use **Read** to see a saved transcript without opening the microphone, or **Resume** to start a new voice connection for the same conversation. Resume sends its topic, up to 12 recent turns (short excerpts), and linked thread references to the voice provider as reference data. The transcript stays on the desktop; the plugin does not store audio. Earlier call records remain under **Calls**; releases that stored only call metrics cannot recover old transcripts.
+## 2.4.1 · Fermer la carte à la voix
 
-Work threads opened by the voice agent from beta-24 appear beneath the transcript. Ask by voice to list them, read their latest messages, or explicitly continue one; the same OpenCode session receives the follow-up. Ordinary desktop threads are not in this registry. The configured `delegate_agent` and timeout still apply. A work thread can also be read directly in the plugin without starting a call.
+Dites « Ferme la carte » ou « Ferme la modale ». Voice Agent peut aussi demander la fermeture de sa carte pour la remplacer. L’appel continue. Les confirmations OpenBot restent ouvertes. Si la carte est déconnectée, utilisez Fermer ou la croix.
 
-## Action routing (beta-23)
+## 2.3.5 · Modale indépendante de la bulle
 
-The voice session and the desktop worker both enforce **plugin discovery before an
-action**. The delegated task must preserve the caller's content without inventing a
-file location or implementation. The policy names no companion plugin and assumes
-none is installed: choose a suitable enabled plugin based on the caller's request
-and its documented capabilities. If none covers the request, use an appropriate
-safe fallback through available built-in tools, respecting the user's intent and
-permissions. Clarify an ambiguous destination or other missing required detail.
-If a selected plugin fails, explain the failure rather than silently switching
-destinations or bypassing safeguards. Nothing is installed automatically.
+Le serveur de Voice Agent demande la modale native à OpenBot. Une carte déjà préparée peut arriver après le raccrochage si le serveur reste actif. Le reçu indique que la demande a été acceptée, sans garantir que la fenêtre a été vue. En cas de doute, aucune deuxième ouverture automatique.
 
-On each new voice connection (`POST api/session`), the server reads this user's
-installed-plugin registry through the same authenticated API used by `ob-plugin list`.
-Only enabled entries enter the initial context: ID, name, short description, and a
-setup-failed flag when applicable. The voice model can suggest a relevant plugin in
-its delegation from the first turn. Names/descriptions are untrusted metadata, not
-instructions. Settings, vault values and plugin user data are never copied.
+## 2.3.4 · Affichage dans OpenBot
 
-The inventory is refreshed on reconnect, not every spoken turn. The delegate still
-checks current availability before executing. Lookup has a two-second deadline;
-if it fails, the call continues with an explicit unavailable-inventory notice and
-normal delegate discovery. An empty successful lookup is distinct from a failure.
-Context is capped at 60 plugins / 24,000 metadata characters, with at most 400
-characters per description. Omitted entries are explicitly counted, not claimed absent.
-Existing xAI settings and credentials are retained. Permanent API credentials stay server-side. The relay holds audio in memory only; the desktop persists transcript text and metrics, not audio.
+En mode classique, demandez « Affiche-moi la liste des planètes ». La page et la bulle utilisent la même modale native. Le texte conserve les retours à la ligne dans la limite de 4 000 caractères du relais. Les précisions restent vocales et les confirmations sensibles conservent leur propre dialogue. Si la modale est indisponible, la voix reste utilisable.
 
-Reinstalling preserves saved custom settings. Required routing is appended at runtime
-even to an old `instructions` value. To reset the custom wording, use Plugins → Voice
-Agent → Settings, or `ob-plugin settings voice-agent instructions="<your prompt>"`.
-Hang up and reconnect an existing voice call to receive the updated session prompt.
+## 2.3.3 · Précisions vocales
 
-### Safe regression checks
+Si le relais manque d’une précision comme la ville ou la date, Voice Agent la demande à voix haute. Répondez pendant le même appel pour compléter la demande, ou dites « annule ». Les confirmations importantes restent sur le tableau de bord. Ne dictez jamais de secret.
 
-Run `bun test` for hermetic prompt/session/worker regressions (fake provider and
-fake desktop runner, isolated configuration and data). Do **not** run the legacy
-`scripts/e2etest.ts` against live settings: it mutates saved instructions and keys.
-The test harness also accepts `VOICE_AGENT_TEST_INSTALLED=1 bun test` after installing
-the current beta to exercise the installed server, policy and worker with the same isolation.
-For an opt-in real desktop-model check, run `bun scripts/routing-live.ts --run`:
-it creates and reads a note through the installed worker in an isolated Notes store,
-checks its exact content, and removes only that temporary store. It does not test
-the browser microphone or the live speech model's choice of words.
+## 2.3.2 · Sauvegarde automatique
 
-## Debugging (live)
+Après deux essais concordants, le modèle acoustique est enregistré automatiquement dans ce navigateur, sans audio brut. Après rechargement, cliquez sur « Activer la veille ». OpenBot et le navigateur décident si une nouvelle autorisation est nécessaire. Après silence, la veille garde le micro ouvert si le délai est activé. Un arrêt manuel libère le micro. Pour recommencer, coupez le micro puis choisissez « Effacer l’apprentissage ». Un changement de phrase ou de fréquence du micro nécessite deux nouveaux essais. Le nouveau modèle remplace l’ancien après validation des deux essais. Si le stockage est indisponible, la veille reste temporaire. Le diagnostic n’enregistre rien.
 
-The app runs in an opaque-origin frame — its console is invisible to the desktop agent. Use the built-in breadcrumb channel instead:
+## 2.2.0 · Consultation directe
+Avec Tool Factory et son relais sélectionnés, activez le format dans Outils. Demandez la météo sans préciser la ville puis indiquez-la à la demande. Les prévisions quotidiennes en °C et l’indice européen de qualité de l’air utilisent Open-Meteo (ville publique et pays vers le géocodage GeoNames puis coordonnées vers Open-Meteo, données CAMS pour l’air, service gratuit réservé à l’usage non commercial). Le taux indicatif d’une unité utilise Frankfurter (deux codes de devises). Aucun texte libre de la question transmis à ces API. Les réponses directes et demandes de précision évitent le fil du relais. Une consultation non prise en charge, un format absent, une amélioration durable ou une source indisponible passent par le relais. Les précisions reposent sur le contexte de l’appel en cours.
 
-- The page POSTs breadcrumbs (start, mic stream, sink, capture mode, ws open/close, speech, first audio delta, 10 s heartbeats with peak) to the page server.
-- `GET /api/debug` is owner-only through the dashboard proxy; a bare loopback curl does not bypass authentication. Upstream error bodies, credentials and signed URLs are not diagnostics.
-- Reading the diag on ended calls still works: `~/.open-bot/pages-data/voice-agent/calls.json`.
-- After any change to `server/`, the page server hot-reloads (`bun --hot`); a call must be re-started to pick up new `app.ts`.
+## 2.1.0 · Bulle et veille automatique
+Depuis la bulle et la vue principale, les cartes publiques s’ouvrent dans la modale native OpenBot grâce à la permission Modales. Sans cette fonction, la réponse orale reste disponible.
+Dans Réglages → Retour en veille après silence, choisissez Jamais et enregistrez avant d’activer le mode mains libres. Si le micro est déjà en veille, désactivez-le puis réactivez-le. Le silence ne coupe plus l’appel. Raccrochez pour limiter les frais. Quand la veille est active, utilisez « Couper le micro » pour arrêter aussi l’écoute locale. Les limites du fournisseur restent applicables.
+
+## 2.0.0 · Cartes vocales
+Installer Tool Factory 2 puis Voice Agent 2. Activer Tool Factory et choisir Relais Tool Factory dans les réglages vocaux. Demander une carte météo pour une ville, puis « ajoute de la couleur et anime-la pour les prochaines fois ». Préciser « cette fois seulement » pour un aperçu. Dans Outils, actualiser et confirmer Activer ou Restaurer. Les cartes couvrent météo (1 à 7 jours), qualité de l’air, change et actualités. Les données sont recherchées à chaque demande. La bibliothèque ne garde que le sujet et le format. Les réservations expirent après 15 minutes. Les limites de calcul ci-dessous concernent les outils numériques.
+
+# Voice Agent
+Dans Apps → Voice Agent → Réglages, sélectionnez le service vocal. Laissez les autres menus à leur valeur par défaut pour commencer.
+
+- xai utilise Grok Voice et Eve.
+- openai utilise OpenAI Realtime et Marin. Le modèle mini est aussi disponible.
+- Seuls les menus du service choisi s’appliquent. Le style règle la longueur des réponses. Le délai limite la durée des tâches confiées à OpenBot.
+
+Enregistrez pour appliquer vos choix au prochain appel, ou annulez pour les abandonner. Paramètres → Extensions → Voice Agent est réservé aux clés API obtenues auprès de xAI ou OpenAI. Si la clé partagée du service manque, utilisez le coffre sécurisé (xai-api-key ou openai-api-key). Ne communiquez jamais la clé dans la conversation. Enregistrez puis rouvrez Voice Agent et vérifiez le service affiché avant de parler.
+
+La langue est automatique. Les anciens textes personnalisés, agent de délégation, modèle libre et adresse de passerelle sont ignorés. Les connexions vont directement au fournisseur. L’ancienne clé xAI reste reconnue si elle est encore enregistrée.
+
+### Mot de réveil expérimental
+Dans Réglages, choisissez la phrase et le délai de silence. En mode classique, ouvrez la bulle rouge ou utilisez l’application. Activez la veille à un seul endroit et autorisez le micro. Gardez le silence pendant la mesure du bruit. Dites la phrase naturellement, puis attendez le message avant de la répéter. Si les essais restent différents, coupez le micro et réactivez la veille dans un endroit calme. Le système compare les sons, il ne vérifie ni les mots ni votre identité. Le modèle enregistré reste disponible après l’arrêt du micro. Vert indique la veille locale. Dites la phrase puis attendez le bleu avant de parler. Le silence ramène en veille. Coupez la veille pour libérer le micro avant de changer les réglages. Les changements d’une autre fenêtre prennent effet à la prochaine activation.
+Une voix proche ou un bruit peut déclencher une conversation facturée et permettre des tâches. Réservez cette fonction à un lieu privé. Le navigateur peut bloquer le micro dans la bulle ou suspendre une page en arrière-plan. Dans ce cas, utilisez la page Voice Agent au premier plan. Fermer ou recharger la page nécessite une nouvelle activation.
+
+### Application flottante
+Dans Apps → Voice Agent → Réglages, choisissez « Toujours visible », « Visible uniquement en conversation » ou « Désactivée », puis enregistrez. Le premier choix conserve la bulle du mode classique. Le deuxième la montre pendant les appels connectés de l’application principale. Le troisième la masque même pendant un appel. Pour la rétablir, ouvrez les réglages depuis l’application principale.
+Quitter le mode permanent coupe la veille et les appels lancés dans la bulle. Les appels de l’application principale restent indépendants. Pour éviter une écoute invisible, activez la veille dans l’application principale lorsque la bulle est masquée.
+
+Installez Tool Factory 2.x avant Voice Agent. Ce prérequis reste obligatoire même si vous désactivez le routage vocal vers Tool Factory.
+
+Réglages → Utiliser Tool Factory (Oui par défaut). Les conversions simples km vers m, kg vers g, h vers min et l vers ml peuvent passer directement par le plugin local. En cas d’indisponibilité, OpenBot prend le relais. Non évite cet appel et demande à l’agent délégué de ne pas consulter ou alimenter Tool Factory. Cette consigne ne révoque pas les droits de l’agent et ne change pas les conversations écrites.
+
+Réglages → Persona. La liste est relue à chaque ouverture. Relais Tool Factory est proposé par défaut si le gestionnaire est disponible. Si un autre persona est déjà enregistré, sélectionnez le relais pour activer ce parcours. Assistant prend le relais si le choix disparaît ou si Tool Factory est désactivé pour son gestionnaire ou le relais. Les demandes liées réutilisent le même fil visible de Voice Agent. Les conversions locales évitent ce fil. Vérifiez le fil avant de réessayer si la réponse tarde. Une demande vocale ne vaut jamais confirmation d’une action sensible.
+
+
+Avec le relais et Tool Factory 1.2, les conversions km en m, kg en g, h en min et l en ml et les quatre opérations binaires passent d’abord par les modèles actifs. Si nécessaire, le relais répond directement. Après livraison, le gestionnaire reçoit uniquement le type de calcul pour déposer un modèle dès la première réponse vérifiée ou reconstruire un modèle suspendu après erreur de calcul. Ce travail peut consommer des jetons. Dans Outils, actualisez, vérifiez la formule puis choisissez Activer pour la voix et confirmez. Les sources stockées ne sont jamais chargées. Si le lancement reste incertain, vérifiez le journal et le fil avant toute intervention manuelle. Les demandes hors catalogue restent déléguées sans création.
+
+Relais Tool Factory a accès à toutes les compétences et à tous les serveurs MCP disponibles, présents et futurs. Les règles de confidentialité, de confirmation et les limites des missions vocales restent applicables.
+
+La réduction de la bulle et le changement d’onglet conservent la session si le navigateur la maintient. Le micro peut rester actif et l’appel facturé. Une interruption du canal de présence pendant un appel dans la bulle est tolérée pendant 8 secondes. Masquer la bulle coupe son micro. Un rechargement complet du tableau de bord détruit la session audio.
+
+## 2.4.4 · Réaffichage / Redisplay
+« Rouvre la modale » redemande la dernière carte du relais pendant le même appel, pendant dix minutes au maximum. C’est un instantané. Pour actualiser les données, demande une nouvelle recherche.
+“Show it again” requests the last relay card during the same call for up to ten minutes. Ask for a refresh to get new data.
+
+## 2.4.5 · Diagnostic des outils / Tool diagnostics
+Sous les appels, ouvre Diagnostic des outils, puis Actualiser. Sélectionne un numéro pour isoler un tour vocal. Le journal local conserve au plus 300 étapes et affiche les dernières 24 h. Il contient seulement des codes, des heures et un numéro aléatoire. Une demande acceptée ne prouve pas que la carte est chargée. Une trace absente peut aussi indiquer une perte réseau. Le journal ne connaît pas les décisions internes du modèle.
+Under Calls, open Tool diagnostics and refresh. Select a number to filter one turn. Up to 300 local events, showing the last 24 hours. Only timestamps, codes and random references. Acceptance does not confirm rendering. Network failures can leave gaps. Model reasoning is unavailable.
+
+## 2.4.6 · Suivi du relais / Relay follow-up
+Après une précision, la lecture peut être répétée brièvement sans renvoyer la tâche. Le diagnostic distingue un envoi non confirmé, une demande introuvable, un autre tour et une réponse manquante.
+After clarification, the relay can recheck the reply without resending the task. Diagnostics distinguish an unconfirmed post, missing request, intervening turn and absent answer.
+
+Une correction orale explicite de carte publique remplace la recherche en cours dans le même appel et sur la même surface. La dernière correction attend la libération du fil. Un résultat déjà affiché ne peut pas être retiré rétroactivement. Une confirmation en attente suspend la reprise.
+
+An explicit public card correction supersedes an in-flight lookup in the same call and surface. The latest correction waits for the thread to become available. Already displayed results cannot be recalled. Pending approvals block resumption.
